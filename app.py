@@ -22,8 +22,23 @@ text = st.text_area(
     height=150
 )
 
+# Speed control
+speed = st.slider(
+    "Speech Speed",
+    min_value=0.7,
+    max_value=2.0,
+    value=1.0,
+    step=0.1
+)
 
-
+# Steps control
+steps = st.slider(
+    "Quality Steps",
+    min_value=5,
+    max_value=12,
+    value=8,
+    step=1
+)
 
 if st.button("🎧 Generate Speech"):
 
@@ -41,7 +56,8 @@ if st.button("🎧 Generate Speech"):
                 f"{API_BASE}/tts",
                 params={
                     "text": text,
-                   
+                    "speed": speed,
+                    "steps": steps
                 },
                 timeout=120
             )
